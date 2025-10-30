@@ -1,7 +1,38 @@
-import React from "react";
-// import robot from "../assets/robot.jpg"; // replace with your actual robot image path
+import React, { useState } from "react";
+import axios from "axios";
 
 function Contact() {
+  // Step1:Manage form data
+  const [formData, setFormData] = useState({
+    name:"",
+    email: "",
+    message:"",
+  });
+
+  const [responseMsg, setResponseMsg] = useState("");
+
+  //step2: Update state as user types
+  const handleChange=(e)=> {
+    setFormData({...formData, [e.target.name]:e.target.value});
+  };
+
+  //step3: Handle form submission
+  const handleSubmit=async(e) =>{
+    e.preventDefault();
+    setResponseMsg("");
+
+    try {
+      //send data to Node.js backend
+      const res = await axios.post("http://localhost:4000/api/contact", formData);
+      setResponseMsg(res.data.message);
+      setFormData({name:"", email: "", message: ""}); //clear inputs
+    }catch (error) {
+      console.error("Error sending message:", error);
+      setResponseMsg("Failed to send message. Please try again.");
+    }
+  };
+
+
   return (
     <section
       id="contact"
@@ -14,25 +45,35 @@ function Contact() {
         </h2>
 
         <form
-          action="#"
-          method="POST"
-          className="flex flex-col space-y-4"
-          onSubmit={(e) => e.preventDefault()}
+           onSubmit={handleSubmit}
+           className="flex flex-col space-y-4"
         >
           <input
             type="text"
+            name="name"
             placeholder="Your name"
+            value={formData.name}
+            onChange={handleChange}
             className="p-3 rounded-md bg-[#1b1b2b] border border-gray-700 focus:border-purple-500 outline-none "
+            required
           />
           <input
             type="email"
+            name="email"
             placeholder="Your email"
+            value={formData.email}
+            onChange={handleChange}
             className="p-3 rounded-md bg-[#1b1b2b] border border-gray-700 focus:border-purple-500 outline-none"
+            required
           />
           <textarea
+            name="message"
             rows="4"
             placeholder="Your message"
+            value={formData.message}
+            onChange={handleChange}
             className="p-3 rounded-md bg-[#1b1b2b] border border-gray-700 focus:border-purple-500 outline-none resize-none"
+            required
           ></textarea>
 
           <button
@@ -41,6 +82,11 @@ function Contact() {
           >
             Send Message
           </button>
+
+          {/*show success or error message */}
+          {responseMsg && (
+            <p className="mt-3 text-sm text-gray-300">{responseMsg}</p>
+          )}
         </form>
       </div>
     </section>

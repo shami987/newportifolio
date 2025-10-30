@@ -31,17 +31,7 @@ function Skills() {
       id="skills"
       className="text-center py-16 px-8 md:px-20 relative"
     >
-      {/* Robots on sides */}
-      <img
-        src={robot}
-        alt="robot"
-        className="absolute left-4 top-10 w-16 md:w-20 animate-bounce"
-      />
-      <img
-        src={robot}
-        alt="robot"
-        className="absolute right-4 top-10 w-16 md:w-20 animate-bounce delay-200"
-      />
+ 
 
       {/* Title */}
       <h2 className="text-4xl font-bold mb-3">
